@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Day / Light Luxury Alabaster & Burnished Gold Palette */
+  --bg-primary: #FAF7F2;
+  --bg-surface: #F2ECE1;
+  --bg-elevated: #E8DFCF;
+  --accent-bronze: #7A5B2A;
+  --accent-gold: #B08844;
+  --accent-gold-light: #8A6525;
+  --accent-gold-ink: #845E20;
+  --text-secondary: #4B4135;
+  --text-primary: #17130E;
+  --border-gold: rgba(138, 109, 59, 0.28);
+  --radius-card: 12px;
+
+  --font-serif-imperial: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-serif-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans-body: 'Plus Jakarta Sans', 'Manrope', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-sans-ui: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono-tech: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html.dark {
+  /* Night / Obsidian & 24K Champagne Gold Palette */
+  --bg-primary: #090806;
+  --bg-surface: #14110D;
+  --bg-elevated: #1C1712;
+  --accent-bronze: #8A6D3B;
+  --accent-gold: #C9A86A;
+  --accent-gold-light: #E8D2A6;
+  --accent-gold-ink: #E8D2A6;
+  --text-secondary: #D8D2C7;
+  --text-primary: #F6F2E9;
+  --border-gold: rgba(138, 109, 59, 0.28);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans-body);
+  scroll-behavior: smooth;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+.font-imperial {
+  font-family: var(--font-serif-imperial);
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-display-serif {
+  font-family: var(--font-serif-display);
+}
+
+.font-ui {
+  font-family: var(--font-sans-ui);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-tech);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 109, 59, 0.45);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Gold hairline divider utility */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 109, 59, 0.35) 20%,
+    rgba(201, 168, 106, 0.7) 50%,
+    rgba(138, 109, 59, 0.35) 80%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+/* Marquee subtle ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
